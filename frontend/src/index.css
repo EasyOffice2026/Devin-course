@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@layer base {
+  html[lang="en"] body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+  html[lang="ar"] body {
+    font-family: "Cairo", "Inter", system-ui, -apple-system, sans-serif;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
