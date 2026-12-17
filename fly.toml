@@ -1,5 +1,5 @@
 app = "nexera-devin-course"
-primary_region = "ams"
+primary_region = "fra"
 
 [build]
   dockerfile = "Dockerfile"
