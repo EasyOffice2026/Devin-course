@@ -5,12 +5,15 @@ from .auth import hash_password
 
 
 def seed_database(db: Session):
+    admin_email = settings.admin_email.lower().strip()
+    demo_student_email = settings.demo_student_email.lower().strip()
+
     # Seed Admin account
-    admin = db.query(User).filter(User.email == settings.admin_email).first()
+    admin = db.query(User).filter(User.email == admin_email).first()
     if not admin:
         admin = User(
             full_name="Course Instructor (Admin)",
-            email=settings.admin_email,
+            email=admin_email,
             password_hash=hash_password(settings.admin_password),
             role="admin",
             preferred_lang="en",
@@ -18,11 +21,11 @@ def seed_database(db: Session):
         db.add(admin)
 
     # Seed Demo Student account
-    student = db.query(User).filter(User.email == settings.demo_student_email).first()
+    student = db.query(User).filter(User.email == demo_student_email).first()
     if not student:
         student = User(
             full_name="Demo Student / متدرب تجريبي",
-            email=settings.demo_student_email,
+            email=demo_student_email,
             password_hash=hash_password(settings.demo_student_password),
             role="student",
             preferred_lang="en",
