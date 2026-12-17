@@ -146,6 +146,13 @@ def delete_enrollment(
     return {"deleted": True, "id": enrollment_id}
 
 
+def _csv_safe(value: Optional[str]) -> str:
+    text = "" if value is None else str(value)
+    if text and text[0] in ("=", "+", "-", "@", "\t", "\r"):
+        return f"'{text}"
+    return text
+
+
 @router.get("/api/admin/enrollments/export.csv")
 def export_enrollments_csv(
     _: User = Depends(require_admin),
@@ -160,15 +167,15 @@ def export_enrollments_csv(
     for r in rows:
         writer.writerow([
             r.id,
-            r.full_name,
-            r.email,
-            r.phone or "",
-            r.country or "",
-            r.preferred_lang,
-            r.experience_level,
-            r.status,
-            r.goal or "",
-            r.notes or "",
+            _csv_safe(r.full_name),
+            _csv_safe(r.email),
+            _csv_safe(r.phone),
+            _csv_safe(r.country),
+            _csv_safe(r.preferred_lang),
+            _csv_safe(r.experience_level),
+            _csv_safe(r.status),
+            _csv_safe(r.goal),
+            _csv_safe(r.notes),
             r.created_at.isoformat() if r.created_at else "",
         ])
     buf.seek(0)
