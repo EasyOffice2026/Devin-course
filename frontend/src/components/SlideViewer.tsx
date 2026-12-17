@@ -37,8 +37,8 @@ export function SlideViewer({ session, onClose }: SlideViewerProps) {
   const bullets = lang === 'ar' ? slide.bullets_ar : slide.bullets_en;
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-slate-950/90 p-4 sm:p-8 backdrop-blur-sm">
-      <div className="mx-auto flex w-full max-w-5xl items-center justify-between text-white mb-4 no-print">
+    <div className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-slate-950/90 p-4 sm:p-8 backdrop-blur-sm">
+      <div className="mx-auto flex w-full max-w-5xl shrink-0 items-center justify-between text-white mb-4 no-print">
         <div className="text-sm font-medium text-slate-300">
           {t('sessionLabel')} {session.number}:{' '}
           <span className="font-bold text-white">
@@ -63,8 +63,8 @@ export function SlideViewer({ session, onClose }: SlideViewerProps) {
         </div>
       </div>
 
-      <div className="mx-auto flex flex-1 w-full max-w-5xl flex-col justify-between rounded-3xl bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-900 p-8 sm:p-14 text-white shadow-2xl border border-indigo-500/20">
-        <div>
+      <div className="mx-auto flex flex-1 min-h-0 w-full max-w-5xl flex-col justify-between rounded-3xl bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-900 p-6 sm:p-14 text-white shadow-2xl border border-indigo-500/20">
+        <div className="overflow-y-auto min-h-0">
           <div className="inline-flex items-center rounded-full bg-indigo-500/20 px-3.5 py-1 text-xs font-semibold text-indigo-300 border border-indigo-400/30">
             {t('sessionLabel')} {session.number} · {idx + 1} / {session.slides.length}
           </div>
