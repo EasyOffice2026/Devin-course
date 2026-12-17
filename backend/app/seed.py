@@ -33,13 +33,14 @@ def seed_database(db: Session):
         for sid in ("s1", "s2"):
             db.add(StudentProgress(user_id=student.id, session_id=sid, completed=True))
 
-    # Seed default Cohort Settings
+    # Seed default Cohort Settings (tracks first-time DB initialization)
     cohort = db.query(CohortSettings).first()
-    if not cohort:
+    is_fresh_db = cohort is None
+    if is_fresh_db:
         db.add(CohortSettings())
 
-    # Seed 3 sample enrollments so Admin Portal looks realistic out of the box
-    if db.query(Enrollment).count() == 0:
+    # Seed 3 sample enrollments only on initial database setup
+    if is_fresh_db and db.query(Enrollment).count() == 0:
         samples = [
             Enrollment(
                 full_name="Omar Al-Mutairi",
