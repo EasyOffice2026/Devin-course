@@ -2,6 +2,7 @@ from pathlib import Path
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
+from ..config import settings
 from ..database import get_db
 from ..models import CohortSettings, Enrollment, User
 from ..auth import get_current_user
@@ -68,7 +69,9 @@ def get_portal_content(
         .count()
     )
     cohort_data = serialize_cohort(cohort, enrolled_count)
-    cohort_data["meeting_url"] = cohort.meeting_url
+    is_demo_student = current_user.email.lower() == settings.demo_student_email.lower().strip()
+    if current_user.role == "admin" or not is_demo_student:
+        cohort_data["meeting_url"] = cohort.meeting_url
     return {
         "cohort": cohort_data,
         "curriculum": CURRICULUM_WEEKS,
