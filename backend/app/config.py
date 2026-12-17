@@ -16,9 +16,10 @@ class Settings(BaseSettings):
     demo_student_email: str = os.getenv("DEMO_STUDENT_EMAIL", "student@nexera.academy")
     demo_student_password: str = os.getenv("DEMO_STUDENT_PASSWORD", "Student@2026!")
 
-    class Config:
-        env_file = ".env"
-        extra = "ignore"
+    model_config = SettingsConfigDict(
+        env_file=(str(BASE_DIR / ".env"), ".env"),
+        extra="ignore",
+    )
 
 
 settings = Settings()
