@@ -18,6 +18,7 @@ export function SlideViewer({ session, onClose }: SlideViewerProps) {
 
   useEffect(() => {
     if (!session) return;
+    document.body.classList.add('printing-slides');
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowRight') {
@@ -28,7 +29,10 @@ export function SlideViewer({ session, onClose }: SlideViewerProps) {
       }
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.classList.remove('printing-slides');
+      window.removeEventListener('keydown', onKey);
+    };
   }, [session, isRtl, onClose]);
 
   if (!session) return null;
@@ -63,7 +67,7 @@ export function SlideViewer({ session, onClose }: SlideViewerProps) {
         </div>
       </div>
 
-      <div className="mx-auto flex flex-1 min-h-0 w-full max-w-5xl flex-col justify-between rounded-3xl bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-900 p-6 sm:p-14 text-white shadow-2xl border border-indigo-500/20">
+      <div className="slide-print-root mx-auto flex flex-1 min-h-0 w-full max-w-5xl flex-col justify-between rounded-3xl bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-900 p-6 sm:p-14 text-white shadow-2xl border border-indigo-500/20">
         <div className="overflow-y-auto min-h-0">
           <div className="inline-flex items-center rounded-full bg-indigo-500/20 px-3.5 py-1 text-xs font-semibold text-indigo-300 border border-indigo-400/30">
             {t('sessionLabel')} {session.number} · {idx + 1} / {session.slides.length}

@@ -13,4 +13,20 @@
   .no-print {
     display: none !important;
   }
+  body.printing-slides * {
+    visibility: hidden !important;
+  }
+  body.printing-slides .slide-print-root,
+  body.printing-slides .slide-print-root * {
+    visibility: visible !important;
+  }
+  body.printing-slides .slide-print-root {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
 }
