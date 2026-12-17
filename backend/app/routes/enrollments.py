@@ -30,8 +30,8 @@ class EnrollmentUpdate(BaseModel):
 class CohortSettingsUpdate(BaseModel):
     brand_en: Optional[str] = None
     brand_ar: Optional[str] = None
-    cohort_title_en: Optional[str] = None
-    cohort_title_ar: Optional[str] = None
+    cohort_title_en: Optional[str] = Field(None, max_length=160)
+    cohort_title_ar: Optional[str] = Field(None, max_length=160)
     start_date: Optional[str] = None
     start_date_ar: Optional[str] = None
     schedule_en: Optional[str] = None

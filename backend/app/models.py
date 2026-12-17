@@ -30,7 +30,7 @@ class Enrollment(Base):
     preferred_lang = Column(String(10), nullable=False, default="en")
     experience_level = Column(String(40), nullable=False, default="complete_beginner")
     goal = Column(Text, nullable=True)
-    cohort_name = Column(String(120), nullable=False, default="Cohort 1 — Live Online")
+    cohort_name = Column(String(160), nullable=False, default="Cohort 1 — Live Online")
     status = Column(String(30), nullable=False, default="new")  # new | contacted | confirmed | paid | archived
     notes = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), default=utcnow)
