@@ -23,6 +23,7 @@ export function AdminPortal({ onSettingsUpdated }: { onSettingsUpdated: () => vo
   const [search, setSearch] = useState('');
   const [cohortForm, setCohortForm] = useState<CohortInfo | null>(null);
   const [savedMsg, setSavedMsg] = useState('');
+  const [saveError, setSaveError] = useState('');
 
   const loadEnrollments = async () => {
     if (!token) return;
@@ -87,14 +88,19 @@ export function AdminPortal({ onSettingsUpdated }: { onSettingsUpdated: () => vo
   const saveCohort = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!token || !cohortForm) return;
-    await apiFetch('/api/admin/cohort-settings', {
-      method: 'PUT',
-      token,
-      body: JSON.stringify(cohortForm),
-    });
-    setSavedMsg(t('savedSuccess'));
-    onSettingsUpdated();
-    setTimeout(() => setSavedMsg(''), 2500);
+    setSaveError('');
+    try {
+      await apiFetch('/api/admin/cohort-settings', {
+        method: 'PUT',
+        token,
+        body: JSON.stringify(cohortForm),
+      });
+      setSavedMsg(t('savedSuccess'));
+      onSettingsUpdated();
+      setTimeout(() => setSavedMsg(''), 2500);
+    } catch (err) {
+      setSaveError(err instanceof Error ? err.message : 'Failed to save settings');
+    }
   };
 
   return (
@@ -271,6 +277,7 @@ export function AdminPortal({ onSettingsUpdated }: { onSettingsUpdated: () => vo
                 <label className="block text-xs font-semibold text-slate-700 mb-1">{label}</label>
                 <input
                   value={(cohortForm[key] as string) || ''}
+                  maxLength={key === 'cohort_title_en' || key === 'cohort_title_ar' ? 160 : undefined}
                   onChange={(e) => setCohortForm({ ...cohortForm, [key]: e.target.value })}
                   className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none"
                 />
@@ -299,6 +306,7 @@ export function AdminPortal({ onSettingsUpdated }: { onSettingsUpdated: () => vo
               {t('saveSettings')}
             </button>
             {savedMsg && <span className="text-sm font-semibold text-emerald-600">{savedMsg}</span>}
+            {saveError && <span className="text-sm font-semibold text-red-600">{saveError}</span>}
           </div>
         </form>
       )}
