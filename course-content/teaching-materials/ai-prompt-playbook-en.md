@@ -1,6 +1,6 @@
-# The Non-Coder's Devin Prompt Playbook (EN)
+# The Non-Coder's AI Prompt Playbook (EN)
 
-Copy, paste, and customize these battle-tested prompts to steer Devin like a seasoned Product Owner.
+Copy, paste, and customize these battle-tested prompts to steer AI Software Engineer like a seasoned Product Owner.
 
 ---
 

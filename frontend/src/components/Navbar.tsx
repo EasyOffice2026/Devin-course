@@ -34,7 +34,7 @@ export function Navbar({ view, onNavigate, onOpenEnroll, cohort }: NavbarProps) 
           <div>
             <div className="text-base font-bold leading-tight text-slate-900">{brandName}</div>
             <div className="text-xs font-medium text-indigo-600">
-              {lang === 'ar' ? 'بناء الأنظمة باستخدام Devin' : 'Build Systems with Devin'}
+              {lang === 'ar' ? 'بناء الأنظمة باستخدام مهندس البرمجيات الذكي' : 'Build Systems with مهندس البرمجيات الذكي'}
             </div>
           </div>
         </button>

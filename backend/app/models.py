@@ -62,6 +62,6 @@ class CohortSettings(Base):
     price_label = Column(String(80), nullable=False, default="$299 / Early Bird")
     price_label_ar = Column(String(80), nullable=False, default="299$ / التسجيل المبكر")
     seats_total = Column(Integer, nullable=False, default=25)
-    meeting_url = Column(String(255), nullable=False, default="https://meet.google.com/nexera-devin-live")
+    meeting_url = Column(String(255), nullable=False, default="https://meet.google.com/nexera-ai-live")
     whatsapp_contact = Column(String(60), nullable=False, default="+965 0000 0000")
     updated_at = Column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)

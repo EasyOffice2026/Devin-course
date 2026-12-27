@@ -1,7 +1,7 @@
 # Case Study 3 (Capstone): Business Invoice & Expense Tracker
 # دراسة الحالة 3 (مشروع التخرج): نظام الفواتير والمصروفات
 
-**Week 6 Capstone · Difficulty: Production-Ready · Estimated Build Time with Devin: 120 mins**
+**Week 6 Capstone · Difficulty: Production-Ready · Estimated Build Time with AI Software Engineer: 120 mins**
 
 ## 1. Business Problem (EN / AR)
 - **EN**: Freelancers, clinics, and agencies need clean professional invoices, overdue payment tracking, expense categorization, and an instant monthly Profit & Loss summary without paying for bloated ERP software.
@@ -14,7 +14,7 @@
 - `invoice_items` — id, invoice_id, description, qty, unit_price, line_total
 - `expenses` — id, expense_date, category, vendor, amount, payment_method, notes
 
-## 3. Copy-Paste Devin Build Prompt
+## 3. Copy-Paste AI Software Engineer Build Prompt
 ```text
 Build a standalone bilingual (English + Arabic with RTL) Invoice & Expense Tracker using FastAPI + PostgreSQL (SQLite fallback) + React + Tailwind CSS.
 

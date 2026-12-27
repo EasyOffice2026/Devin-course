@@ -103,4 +103,4 @@ def test_student_portal_progress_and_downloads(client):
     # Student downloads syllabus
     dl = client.get("/api/course/download/syllabus-ar", headers=headers)
     assert dl.status_code == 200
-    assert "Devin" in dl.text
+    assert "مهندس البرمجيات الذكي" in dl.text

@@ -14,8 +14,8 @@ export function Footer({ cohort }: { cohort?: CohortInfo | null }) {
         <div className="font-semibold text-slate-800">{brand}</div>
         <div>
           {lang === 'ar'
-            ? 'دورة بناء الأنظمة الحقيقية باستخدام Devin — مصمّمة لغير المبرمجين'
-            : 'Build Real Business Systems with Devin — Designed for Non-Coders'}
+            ? 'دورة بناء الأنظمة الحقيقية باستخدام مهندس البرمجيات الذكي — مصمّمة لغير المبرمجين'
+            : 'Build Real Business Systems with AI Software Engineer — Designed for Non-Coders'}
         </div>
         <div className="text-xs text-slate-400">© {new Date().getFullYear()} {brand}</div>
       </div>

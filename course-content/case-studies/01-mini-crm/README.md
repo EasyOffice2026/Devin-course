@@ -1,7 +1,7 @@
 # Case Study 1: Lead & Client Tracker (Mini CRM)
 # دراسة الحالة 1: نظام إدارة العملاء والصفقات (Mini CRM)
 
-**Week 4 Project · Difficulty: Beginner · Estimated Build Time with Devin: 60–90 mins**
+**Week 4 Project · Difficulty: Beginner · Estimated Build Time with AI Software Engineer: 60–90 mins**
 
 ## 1. Business Problem (EN / AR)
 - **EN**: Small businesses track leads in WhatsApp chats and messy spreadsheets, causing missed follow-ups and lost deals. This Mini CRM gives a team one shared dashboard to capture leads, move deals through stages, log follow-up notes, and track conversion value.
@@ -13,7 +13,7 @@
 - `deals` — id, client_id, title, amount, currency, stage (`new` | `contacted` | `proposal` | `won` | `lost`), expected_close_date, owner_id, created_at
 - `followups` — id, deal_id, note, next_followup_date, completed, created_by, created_at
 
-## 3. Copy-Paste Devin Build Prompt
+## 3. Copy-Paste AI Software Engineer Build Prompt
 ```text
 Build a standalone bilingual (English + Arabic with RTL) Lead & Client Tracker (Mini CRM) using FastAPI + PostgreSQL (SQLite fallback) + React + Tailwind CSS.
 

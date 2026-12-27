@@ -288,7 +288,7 @@ export function StudentPortal() {
         </div>
       )}
 
-      {/* Tab 3: Devin Prompt Playbook */}
+      {/* Tab 3: AI Prompt Playbook */}
       {tab === 'prompts' && (
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {data.prompts.map((p) => {

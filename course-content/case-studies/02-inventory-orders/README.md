@@ -1,7 +1,7 @@
 # Case Study 2: Inventory & Order Management System
 # دراسة الحالة 2: نظام إدارة المخزون والطلبات
 
-**Week 5 Project · Difficulty: Intermediate · Estimated Build Time with Devin: 90–120 mins**
+**Week 5 Project · Difficulty: Intermediate · Estimated Build Time with AI Software Engineer: 90–120 mins**
 
 ## 1. Business Problem (EN / AR)
 - **EN**: Retailers and wholesalers struggle with overselling out-of-stock products and losing track of purchase/customer orders. This system links Products, Stock Movements, and Customer Orders with automatic stock validation and low-stock alerts.
@@ -14,7 +14,7 @@
 - `orders` — id, order_number, customer_name, customer_phone, status (`pending` | `confirmed` | `shipped` | `cancelled`), total_amount, created_by, created_at
 - `order_items` — id, order_id, product_id, qty, unit_price, line_total
 
-## 3. Copy-Paste Devin Build Prompt
+## 3. Copy-Paste AI Software Engineer Build Prompt
 ```text
 Build a standalone bilingual (English + Arabic with RTL) Inventory & Order Management System using FastAPI + PostgreSQL (SQLite fallback) + React + Tailwind CSS.
 

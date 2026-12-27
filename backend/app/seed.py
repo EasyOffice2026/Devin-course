@@ -74,7 +74,7 @@ def seed_database(db: Session):
                 country="UAE",
                 preferred_lang="ar",
                 experience_level="complete_beginner",
-                goal="Learn how to direct Devin to build SaaS prototypes without hiring a dev team.",
+                goal="Learn how to direct AI Software Engineer to build SaaS prototypes without hiring a dev team.",
                 status="new",
             ),
         ]

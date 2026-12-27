@@ -23,7 +23,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="Build Systems with Devin — Bilingual Course Platform",
+    title="Build Systems with AI Software Engineer — Bilingual Course Platform",
     version="1.0.0",
     lifespan=lifespan,
 )
